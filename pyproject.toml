@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchcert"
+version = "0.1.0"
+description = "Deployment-completeness audits for benchmark claims."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "El Mustapha Mansouri" },
+  { name = "Keigo Arai" }
+]
+keywords = [
+  "benchmarking",
+  "deployment",
+  "auditing",
+  "machine-learning",
+  "model-evaluation"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "typer>=0.12"
+]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.32"]
+test = ["pytest>=8"]
+docs = ["mkdocs>=1.6"]
+
+[project.urls]
+Homepage = "https://github.com/E-zClap/benchcert"
+Issues = "https://github.com/E-zClap/benchcert/issues"
+
+[project.scripts]
+benchcert = "benchcert.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
